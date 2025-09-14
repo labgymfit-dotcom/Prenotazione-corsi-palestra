@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM FIT LAB - Abbonamenti 2025/2026 e Prenotazioni Corsi</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --success: #2ecc71;
+            --gold: #f1c40f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #1a2530);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--secondary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero {
+            background: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 1;
+            padding: 20px;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .highlight {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .accent {
+            color: var(--accent);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 15px 10px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover::after {
+            left: 100%;
+        }
+        
+        .secondary-button {
+            background-color: var(--accent);
+        }
+        
+        .secondary-button:hover {
+            background-color: #2980b9;
+        }
+        
+        .success-button {
+            background-color: var(--success);
+        }
+        
+        .success-button:hover {
+            background-color: #27ae60;
+        }
+        
+        .gold-button {
+            background-color: var(--gold);
+            color: #333;
+        }
+        
+        .gold-button:hover {
+            background-color: #f39c12;
+        }
+        
+        .prova-button {
+            background-color: #9b59b6;
+        }
+        
+        .prova-button:hover {
+            background-color: #8e44ad;
+        }
+        
+        .offer-banner {
+            background: linear-gradient(to right, var(--secondary), #f39c12);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            animation: pulse 2s infinite, colorChange 8s infinite alternate;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 10px 0;
+        }
+        
+        .countdown-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 12px;
+            border-radius: 8px;
+            min-width: 70px;
+        }
+        
+        .countdown-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: block;
+            line-height: 1.2;
+        }
+        
+        .countdown-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            display: block;
+            text-transform: uppercase;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes colorChange {
+            0% { background: linear-gradient(to right, var(--secondary), #f39c12); }
+            50% { background: linear-gradient(to right, #f39c12, var(--accent)); }
+            100% { background: linear-gradient(to right, var(--accent), var(--secondary)); }
+        }
+        
+        .features {
+            padding: 70px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+            color: var(--accent);
+        }
+        
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .pricing {
+            padding: 70px 0;
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3') center/cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .pricing .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--gold);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--gold);
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 20px 0;
+            color: var(--gold);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .price span {
+            font-size: 1.rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-right: 10px;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .discount {
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .monthly-price {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 5px;
+        }
+        
+        .pt-badge {
+            background-color: var(--secondary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+        
+        .contacts {
+            padding: 70px 0;
+            background-color: white;
+        }
+        
+        .contact-info {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        
+        .contact-icon {
+            color: var(--secondary);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .whatsapp-link {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-group input, 
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, 
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--secondary);
+        }
+        
+        .whatsapp-field {
+            background-color: rgba(37, 211, 102, 0.1);
+            border: 1px solid #25D366;
+        }
+        
+        .submit-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .map {
+            height: 400px;
+            background-color: #eee;
+            margin-top: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+        
+        .testimonials {
+            padding: 70px 0;
+            background-color: #f5f7fa;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            color: #555;
+        }
+        
+        .testimonial-text::before {
+            content: '"';
+            font-size: 3rem;
+            color: rgba(0, 0, 0, 0.05);
+            position: absolute;
+            left: -15px;
+            top: -15px;
+            z-index: 0;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .pt-section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: white;
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .pt-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--gold);
+        }
+        
+        /* Stili per la sezione prenotazioni corsi */
+        .prenotazioni-section {
+            padding: 70px 0;
+            background-color: white;
+        }
+        
+        .avviso {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffeeba;
+        }
+        
+        .prenotazioni-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .prenotazioni-table th, .prenotazioni-table td { 
+            padding: 12px 15px; 
+            border: 1px solid #ddd; 
+            text-align: center; 
+        }
+        
+        .prenotazioni-table th { 
+            background-color: #3498db; 
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        .prenotazioni-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .prenotazioni-table tr:hover {
+            background-color: #e9f7fe;
+        }
+        
+        .corso-cell {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .corso-cell:hover {
+            background-color: #d6eaf8;
+        }
+        
+        .pieno {
+            background-color: #ffcccc;
+            color: #c0392b;
+            font-weight: bold;
+        }
+        
+        .quasi-pieno {
+            background-color: #ffe6b3;
+        }
+        
+        .disponibile {
+            background-color: #d4edda;
+        }
+        
+        .non-prenotabile {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .posti-insufficienti {
+            background-color: #ffcccc;
+            color: #c0392b;
+            font-weight: bold;
+        }
+        
+        .posti-sufficienti {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        /* Modal/Popup Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .close {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+            background: none;
+            border: none;
+        }
+        
+        .close:hover {
+            color: #333;
+        }
+        
+        .info-corso {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .filtri {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filtri select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-width: 150px;
+        }
+        
+        .messaggio {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        .successo {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .errore {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .prenotati-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .prenotato-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .prenotato-item:last-child {
+            border-bottom: none;
+        }
+        
+        .avviso-minimo {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 4px solid #ffeeba;
+        }
+        
+        /* Nuovi stili per il sistema di disabilitazione corsi */
+        .admin-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .admin-button {
+            background-color: #7f8c8d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .admin-button:hover {
+            background-color: #95a5a6;
+            transform: scale(1.1);
+        }
+        
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .admin-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .admin-section {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-section:last-child {
+            border-bottom: none;
+        }
+        
+        .admin-title {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .corsi-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .corso-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .corso-item:last-child {
+            border-bottom: none;
+        }
+        
+        .corso-disabilitato {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--success);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+        
+        .disabilitato {
+            opacity: 0.6;
+            background-color: #f5f5f5 !important;
+            text-decoration: line-through;
+        }
+        
+        .disabilitato .corso-cell {
+            cursor: not-allowed !important;
+            color: #999 !important;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .offer-banner {
+                font-size: 1.1rem;
+            }
+            
+            .countdown-container {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            
+            .countdown-item {
+                min-width: 60px;
+                padding: 5px 8px;
+            }
+            
+            .countdown-value {
+                font-size: 1.5rem;
+            }
+            
+            .countdown-label {
+                font-size: 0.7rem;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .prenotazioni-table {
+                font-size: 14px;
+            }
+            
+            .prenotazioni-table th, .prenotazioni-table td {
+                padding: 8px 10px;
+            }
+            
+            .hero-content .cta-button {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">GYM FIT LAB</div>
+            <p class="tagline">Abbonamenti speciali con servizi esclusivi e vantaggi riservati</p>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>OFFERTA <span class="highlight">LIMITATA</span> ABBONAMENTI <span class="accent">2025-2026</span></h1>
+            <p>Fino al 15 settembre sconti speciali e servizi inclusi per chi sottoscrive un abbonamento</p>
+            <a href="#pricing" class="cta-button">SCOPRI LE OFFERTE</a>
+            <a href="#prenotazioni" class="cta-button prova-button">PRENOTA LA TUA LEZIONE DI PROVA A SOLI 7€</a>
+            <a href="#contacts" class="cta-button secondary-button">CONTATTACI ORA</a>
+        </div>
+    </section>
+    
+    <div class="container">
+        <div class="offer-banner">
+            <div>OFFERTA VALIDA FINO AL 15 SETTEMBRE</div>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <span id="days" class="countdown-value">00</span>
+                    <span class="countdown-label">Giorni</span>
+                </div>
+                <div class="countdown-item">
+                    <span id="hours" class="countdown-value">00</span>
+                    <span class="countdown-label">Ore</span>
+                </div>
+                <div class="countdown-item">
+                    <span id="minutes" class="countdown-value">00</span>
+                    <span class="countdown-label">Minuti</span>
+                </div>
+                <div class="countdown-item">
+                    <span id="seconds" class="countdown-value">00</span>
+                    <span class="countdown-label">Secondi</span>
+                </div>
+            </div>
+            <div>RISPARMIA FINO AL 30% ⏳</div>
+        </div>
+    </div>
+    
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">VANTAGGI ESCLUSIVI DEGLI ABBONAMENTI</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Servizi Inclusi</h3>
+                    <p>Valutazione impedenziometrica gratuita, cambio scheda bimestrale, 1 seduta con personal trainer in omaggio</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Sconti Esclusivi</h3>
+                    <p>Fino al 30% di sconto sugli abbonamenti annuali, 20% su quelli semestrali e 15% su quelli trimestrali</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Vantaggi di Gruppo</h3>
+                    <p>Sconto aggiuntivo del 10% per gruppi de 3+ persone o per chi ha già un abbonamento in altra palestra</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">I NOSTRI ABBONAMENTI</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.1rem;">Scegli la formula yang fa per te e approfitta dell'offerta limitata</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Trimestrale</h3>
+                    <div class="price">
+                        <span class="original-price">€187</span>€158,95
+                    </div>
+                    <div class="discount">15% di sconto (risparmi €28,05)</div>
+                    <div class="monthly-price">Solo €52,98 al mese + iscrizione</div>
+                    <ul class="pricing-features">
+                        <li>Accesso illimitato alla palestra</li>
+                        <li>1 valutazione impedenziometrica</li>
+                        <li>1 cambio scheda gratuito</li>
+                        <li>Partecipazione a tutti i corsi</li>
+                        <li>Ingresso prioritario</li>
+                    </ul>
+                    <a href="#contacts" class="cta-button secondary-button">SCEGLI QUESTO</a>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-badge">POPOLARE</div>
+                    <h3>Semestrale</h3>
+                    <div class="price">
+                        <span class="original-price">€320</span>€256
+                    </div>
+                    <div class="discount">20% di sconto (risparmi €64)</div>
+                    <div class="monthly-price">Solo €42,6 al mese + iscrizione</div>
+                    <ul class="pricing-features">
+                        <li>Tutti i vantaggi del trimestrale</li>
+                        <li>2 cambi scheda gratuiti</li>
+                        <li>1 seduta với personal trainer</li>
+                        <li>Sconto del 10% su servizi extra</li>
+                        <li>Ingresso prioritario</li>
+                    </ul>
+                    <a href="#contacts" class="cta-button gold-button">SCEGLI QUESTO</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Annuale</h3>
+                    <div class="price">
+                        <span class="original-price">€460</span>€322
+                    </div>
+                    <div class="discount">30% di sconto (risparmi €138)</div>
+                    <div class="monthly-price">Solo €26,83 al mese (iscrizione inclusa)</div>
+                    <ul class="pricing-features">
+                        <li>Tutti i vantaggi del semestrale</li>
+                        <li>4 cambi scheda gratuiti</li>
+                        <li>2 sedute con personal trainer</li>
+                        <li>Accesso VIP alle nuove attrezzature</li>
+                        <li>Ingresso prioritario</li>
+                    </ul>
+                    <a href="#contacts" class="cta-button secondary-button">SCEGLI QUESTO</a>
+                </div>
+            </div>
+            
+            <h2 class="pt-section-title">PACCHETTI PERSONAL TRAINER</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.1rem; color: white;">Abbina al tuo abbonamento un pacchetto personalizzato con il nostro personal trainer</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Pacchetto 4 sedute <span class="pt-badge">€34/seduta</span></h3>
+                    <div class="price">
+                        <span class="original-price">€160</span>€136
+                    </div>
+                    <div class="discount">15% di sconto (risparmi €24)</div>
+                    <ul class="pricing-features">
+                        <li>Programma personalizzato</li>
+                        <li>Monitoraggio costante</li>
+                        <li>Valutazione iniziale</li>
+                        <li>Piano alimentare base</li>
+                    </ul>
+                    <a href="#contacts" class="cta-button secondary-button">SCEGLI QUESTO</a>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-badge">CONVENIENTE</div>
+                    <h3>Pacchetto 8 sedute <span class="pt-badge">€24/seduta</span></h3>
+                    <div class="price">
+                        <span class="original-price">€240</span>€192
+                    </div>
+                    <div class="discount">20% di sconto (risparmi €48)</div>
+                    <ul class="pricing-features">
+                        <li>Tutti i vantaggi del pacchetto 4</li>
+                        <li>2 valutazioni intermedie</li>
+                        <li>Piano alimentare avanzato</li>
+                        <li>Supporto via WhatsApp</li>
+                    </ul>
+                    <a href="#contacts" class="cta-button gold-button">SCEGLI QUESTO</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Pacchetto 12 sedute <span class="pt-badge">€21/seduta</span></h3>
+                    <div class="price">
+                        <span class="original-price">€360</span>€252
+                    </div>
+                    <div class="discount">30% di sconto (risparmi €108)</div>
+                    <ul class="pricing-features">
+                        <li>Tutti i vantaggi del pacchetto 8</li>
+                        <li>Valutazione finale completa</li>
+                        <li>Piano alimentare premium</li>
+                        <li>Accesso illimitato al trainer</li>
+                        <li>Omaggio kit benvenuto</li>
+                    </ul>
+                    <a href="#contacts" class="cta-button secondary-button">SCEGLI QUESTO</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <p style="font-size: 1.1rem; margin-bottom: 20px; color: white;">Per gruppi de 3+ persone o trasferimenti da altre palestra, contattaci per uno sconto aggiuntivo del 10%</p>
+                <a href="#contacts" class="cta-button success-button">RICHIEDI SCONTO GRUPPO</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">COSA DICONO I NOSTRI ABBONATI</h2>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        Ho scelto l'abbonamento annuale e non potevo fare scelta migliore! Oltre allo sconto, ho ottenuto servizi che normalmente avrebbero avuto un costo aggiuntivo. Il personal trainer incluso mi ha aiutato a raggiungere i miei obiettivi.
+                    </div>
+                    <div class="testimonial-author">- Marco R.</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        La possibilità di cambiare scheda ogni due mesi è fantastica. Mi permette di variare l'allenamento e non annoiarmi mai. In più l'analisi impedenziometrica mi ha dato una visione completa del mio stato di forma.
+                    </div>
+                    <div class="testimonial-author">- Laura B.</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        Abbiamo fatto un abbonamento di gruppo con 3 amici e abbiamo avuto un ulteriore sconto. La palestra è sempre pulida e attrezzata, e poter partecipare a tutti i corsi senza costi aggiuntivi è un grande vantaggio.
+                    </div>
+                    <div class="testimonial-author">- Andrea e Sara</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sezione Prenotazioni Corsi -->
+    <section class="prenotazioni-section" id="prenotazioni">
+        <div class="container">
+            <h2 class="section-title">PRENOTAZIONES CORSI</h2>
+            
+            <div class="avviso">
+                <strong>Importante:</strong> I corsi sono prenotabili solo nel giorno del corso. Fanno eccezione i corsi delle 9:00 che possono essere prenotati la sera prima.Il corso si attivera  al raggiungimento di n° 4 Persone prenotate 
+            </div>
+            
+            <div class="filtri">
+                <div>
+                    <label for="filtroGiorno">Filtra per giorno:</label>
+                    <select id="filtroGiorno">
+                        <option value="tutti">Tutti i giorni</option>
+                        <option value="Lunedì">Lunedì</option>
+                        <option value="Martedì">Martedì</option>
+                        <option value="Mercoledì">Mercoledì</option>
+                        <option value="Giovedì">Giovedì</option>
+                        <option value="Venerdì">Venerdì</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="filtroCorso">Filtra per corso:</label>
+                    <select id="filtroCorso">
+                        <option value="tutti">Tutti i corsi</option>
+                        <!-- Verrà popolato dinamicamente -->
+                    </select>
+                </div>
+            </div>
+
+            <h2>Posti disponibili</h2>
+            <table id="tabellaCorsi" class="prenotazioni-table">
+                <thead>
+                    <tr>
+                        <th>Corso</th>
+                        <th>Giorno</th>
+                        <th>Ora</th>
+                        <th>Posti prenotati</th>
+                        <th>Stato</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <!-- Popup per prenotazione -->
+            <div id="modalPrenotazione" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="titoloModal">Prenota Corso</h2>
+                        <button class="close">&times;</button>
+                    </div>
+                    <div class="info-corso">
+                        <p id="infoCorso"></p>
+                    </div>
+                    <div id="avvisoMinimo" class="avviso-minimo" style="display: none;">
+                        <strong>Avviso:</strong> Il corso sarà attivato non appena raggiungerà un numero minimo di 4 persone.
+                    </div>
+                    <div class="form-group">
+                        <label for="nomePrenotazione">Nome e Cognome:</label>
+                        <input type="text" id="nomePrenotazione" placeholder="Inserisci nome e cognome">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefonoPrenotazione">Telefono (Per notifiche):</label>
+                        <input type="tel" id="telefonoPrenotazione" placeholder="Inserisci il tuo telefono">
+                    </div>
+                    <button id="confermaPrenotazione" class="cta-button secondary-button">Conferma Prenotazione</button>
+                    <div id="messaggioPrenotazione" class="messaggio"></div>
+                </div>
+            </div>
+
+            <!-- Popup per visualizzare prenotati -->
+            <div id="modalPrenotati" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="titoloPrenotati">Elenco Prenotati</h2>
+                        <button class="close">&times;</button>
+                    </div>
+                    <div class="info-corso">
+                        <p id="infoCorsoPrenotati"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" placeholder="Inserisci la password">
+                    </div>
+                    <button id="visualizzaPrenotati" class="cta-button secondary-button">Visualizza Prenotati</button>
+                    <div id="elencoPrenotati" class="prenotati-list"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2 class="section-title">PRENOTA ORA IL TUO ABBONAMENTO</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Contattaci per maggiori informazioni or per sottoscrivere l'abbonamento</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span> Via Mincio, 437 - Lido di Camaiore (LU)
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span> Telefono: <a href="tel:05841945666" style="color: var(--primary); text-decoration: none;">0584 1945666</a>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">✉️</span> Email: <a href="mailto:labgymfit@gmail.com" style="color: var(--primary); text-decoration: none;">labgymfit@gmail.com</a>
+                </div>
+                
+                <a href="https://wa.me/393245973401" class="whatsapp-link">
+                    <span class="contact-icon">💬</span> Scrivici su WhatsApp
+                </a>
+            </div>
+            
+            <div class="contact-form">
+                <h3 style="text-align: center; color: var(--primary); margin-bottom: 20px;">RICHIEDI INFORMAZIONI</h3>
+                
+                <form id="infoForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome" class="required">Nome e Cognome</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefono" class="required">Telefono</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp" class="required">Numero WhatsApp</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" class="whatsapp-field" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="abbonamento" class="required">Tipo di abbonamento</label>
+                        <select id="abbonamento" name="abbonamento" required>
+                            <option value="" disabled selected>Seleziona un abbonamento</option>
+                            <option value="trimestrale">Trimestrale (€158,95 + iscrizione)</option>
+                            <option value="semestrale">Semestrale (€256 + iscrizione)</option>
+                            <option value="annuale">Annuale (€322 iscrizione inclusa)</option>
+                            <option value="pt4">Personal Trainer 4 sedute (€136)</option>
+                            <option value="pt8">Personal Trainer 8 sedute (€192)</option>
+                            <option value="pt12">Personal Trainer 12 sedute (€252)</option>
+                            <option value="gruppo">Sconto Gruppo (10% extra)</option>
+                            <option value="info">Solo informazioni</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="messaggio">Messaggio</label>
+                        <textarea id="messaggio" name="messaggio" rows="4" placeholder="Specifica eventuali richieste particolari..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">INVIA RICHIESTA</button>
+                </form>
+            </div>
+            
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2881.365744680456!2d10.22611131550078!3d43.83487987911548!2m3!1f0!2f0!3f0!4m5!3m4!1s0x12d583e4b5d7c519:0x7e5b9b9c9b9c9b9c!8m2!3d43.8348799!4d10.2283!5e0!3m2!1sit!2sit!4v1623740000000!5m2!1sit!2sit" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>© 2025 GYM FIT LAB - Via Mincio, 437 Lido di Camaiore (LU) - P.IVA 01234567890</p>
+            <p>Tel: 05841945666 | WhatsApp: 3245973401 | Email: labgymfit@gmail.com</p>
+        </div>
+    </footer>
+    
+    <!-- Pulsante amministrazione -->
+    <div class="admin-panel">
+        <button class="admin-button" id="adminButton">⚙️</button>
+    </div>
+    
+    <!-- Modal amministrazione -->
+    <div id="adminModal" class="admin-modal">
+        <div class="admin-content">
+            <div class="modal-header">
+                <h2>Pannello di Amministrazione Corsi</h2>
+                <button class="close">&times;</button>
+            </div>
+            
+            <div class="admin-section">
+                <h3 class="admin-title">Accesso Amministratore</h3>
+                <input type="password" id="adminPassword" class="password-input" placeholder="Inserisci la password">
+                <button id="accediAdmin" class="cta-button secondary-button">Accedi</button>
+            </div>
+            
+            <div id="adminControls" style="display: none;">
+                <div class="admin-section">
+                    <h3 class="admin-title">Gestione Corsi</h3>
+                    <p>Seleziona i corsi che vuoi disabilitare:</p>
+                    
+                    <div class="corsi-list" id="corsiAdminList">
+                        <!-- Lista corsi generata dinamicamente -->
+                    </div>
+                </div>
+                
+                <div class="admin-section">
+                    <button id="salvaImpostazioni" class="cta-button success-button">Salva Impostazioni</button>
+                    <button id="ripristinaTutti" class="cta-button secondary-button">Riabilita Tutti i Corsi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 🔧 PALINSESTO CORSI
+        const CORSI = [
+            { id: 1, nome: "Step Funzionale", giorno: "Lunedì", ora: "09:00" },
+            { id: 2, nome: "Corpo Libero", giorno: "Lunedì", ora: "12:30" },
+            { id: 3, nome: "Pilates", giorno: "Lunedì", ora: "14:30" },
+            { id: 4, nome: "Walking", giorno: "Lunedì", ora: "17:00" },
+            { id: 5, nome: "Jump", giorno: "Lunedì", ora: "18:00" },
+            { id: 6, nome: "Funzionale", giorno: "Lunedì", ora: "19:00" },
+            { id: 7, nome: "Fit Tone", giorno: "Martedì", ora: "13:30" },
+            { id: 8, nome: "Pilates", giorno: "Martedì", ora: "17:00" },
+            { id: 9, nome: "Step/aero coreo", giorno: "Martedì", ora: "18:00" },
+            { id: 10, nome: "Spinning", giorno: "Martedì", ora: "19:00" },
+            { id: 11, nome: "Step Funzionale", giorno: "Mercoledì", ora: "09:00" },
+            { id: 12, nome: "Corpo Libero", giorno: "Mercoledì", ora: "12:30" },
+            { id: 13, nome: "Pilates", giorno: "Mercoledì", ora: "14:30" },
+            { id: 14, nome: "Walking", giorno: "Mercoledì", ora: "17:00" },
+            { id: 15, nome: "Jump", giorno: "Mercoledì", ora: "18:00" },
+            { id: 16, nome: "Funzionale", giorno: "Mercoledì", ora: "19:00" },
+            { id: 17, nome: "Fit Tone", giorno: "Giovedì", ora: "13:30" },
+            { id: 18, nome: "Pilates", giorno: "Giovedì", ora: "17:00" },
+            { id: 19, nome: "Step/aero coreo", giorno: "Giovedì", ora: "18:00" },
+            { id: 20, nome: "Spinning", giorno: "Giovedì", ora: "19:00" },
+            { id: 21, nome: "Step Funzionale", giorno: "Venerdì", ora: "09:00" },
+            { id: 22, nome: "Corpo Libero", giorno: "Venerdì", ora: "12:30" },
+            { id: 23, nome: "Pilates", giorno: "Venerdì", ora: "14:30" },
+            { id: 24, nome: "Walking", giorno: "Venerdì", ora: "17:00" },
+            { id: 25, nome: "Jump", giorno: "Venerdì", ora: "18:00" },
+            { id: 26, nome: "Funzionale", giorno: "Venerdì", ora: "19:00" },
+        ];
+
+        // Mappa giorni della settimana in italiano
+        const GIORNI_SETTIMANA = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+        const PASSWORD = "181429";
+        const ADMIN_PASSWORD = "admin123"; // Password per l'accesso admin
+        
+        let prenotazioni = {};
+        let corsoSelezionato = null;
+        let corsoSelezionatoPrenotati = null;
+        let corsiDisabilitati = [];
+
+        // Caricamento dati dal localStorage
+        function caricaDati() {
+            const dati = localStorage.getItem("prenotazioni");
+            if (dati) prenotazioni = JSON.parse(dati);
+            
+            const corsiDis = localStorage.getItem("corsiDisabilitati");
+            if (corsiDis) corsiDisabilitati = JSON.parse(corsiDis);
+        }
+
+        // Salvataggio dati nel localStorage
+        function salvaDati() {
+            localStorage.setItem("prenotazioni", JSON.stringify(prenotazioni));
+        }
+
+        // Salva lo stato dei corsi disabilitati nel localStorage
+        function salvaStatoCorsiDisabilitati() {
+            localStorage.setItem('corsiDisabilitati', JSON.stringify(corsiDisabilitati));
+        }
+
+        // Ottieni il giorno corrente in italiano
+        function getGiornoCorrente() {
+            const data = new Date();
+            return GIORNI_SETTIMANA[data.getDay()];
+        }
+
+        // Ottieni il giorno successivo in italiano
+        function getGiornoSuccessivo() {
+            const data = new Date();
+            data.setDate(data.getDate() + 1);
+            return GIORNI_SETTIMANA[data.getDay()];
+        }
+
+        // Ottieni la data odierna in formato YYYY-MM-DD per il controllo prenotazioni giornaliere
+        function getDataOdierna() {
+            const data = new Date();
+            return data.toISOString().split('T')[0];
+        }
+
+        // Verifica se una persona ha già prenotato un corso oggi
+        function haGiaPrenotatoOggi(nome) {
+            const oggi = getDataOdierna();
+            
+            // Se non esiste ancora la struttura per tracciare le prenotazioni giornaliere, la creiamo
+            if (!localStorage.getItem('prenotazioniGiornaliere')) {
+                return false;
+            }
+            
+            const prenotazioniGiornaliere = JSON.parse(localStorage.getItem('prenotazioniGiornaliere'));
+            
+            // Se non ci sono prenotazioni per oggi, restituisce false
+            if (!prenotazioniGiornaliere[oggi]) {
+                return false;
+            }
+            
+            // Verifica se il nome è presente nelle prenotazioni di oggi
+            return prenotazioniGiornaliere[oggi].includes(nome);
+        }
+
+        // Registra una prenotazione per oggi
+        function registraPrenotazioneOggi(nome) {
+            const oggi = getDataOdierna();
+            let prenotazioniGiornaliere = {};
+            
+            // Carica le prenotazioni esistenti
+            if (localStorage.getItem('prenotazioniGiornaliere')) {
+                prenotazioniGiornaliere = JSON.parse(localStorage.getItem('prenotazioniGiornaliere'));
+            }
+            
+            // Inizializza l'array per oggi se non esiste
+            if (!prenotazioniGiornaliere[oggi]) {
+                prenotazioniGiornaliere[oggi] = [];
+            }
+            
+            // Aggiungi il nome all'array de oggi
+            prenotazioniGiornaliere[oggi].push(nome);
+            
+            // Salva nel localStorage
+            localStorage.setItem('prenotazioniGiornaliere', JSON.stringify(prenotazioniGiornaliere));
+        }
+
+        // Popola i filtri
+        function popolaFiltri() {
+            // Filtro per corso
+            const filtroCorso = document.getElementById("filtroCorso");
+            const corsiUnici = [...new Set(CORSI.map(corso => corso.nome))];
+            
+            corsiUnici.forEach(nomeCorso => {
+                const option = document.createElement("option");
+                option.value = nomeCorso;
+                option.textContent = nomeCorso;
+                filtroCorso.appendChild(option);
+            });
+            
+            // Aggiungi event listener ai filtri
+            document.getElementById("filtroGiorno").addEventListener("change", aggiornaTabella);
+            document.getElementById("filtroCorso").addEventListener("change", aggiornaTabella);
+        }
+
+        // Verifica se il corso è prenotabile (solo nel giorno del corso, tranne per le 9:00)
+        function isCorsoPrenotabile(corso) {
+            // Se il corso è disabilitato, non è prenotabile
+            if (corsiDisabilitati.includes(corso.id)) {
+                return false;
+            }
+            
+            const giornoCorrente = getGiornoCorrente();
+            const giornoSuccessivo = getGiornoSuccessivo();
+            
+            // Se il corso è alle 9:00, è prenotabile anche il giorno prima
+            if (corso.ora === "09:00" && corso.giorno === giornoSuccessivo) {
+                return true;
+            }
+            
+            // Per tutti gli altri orari, solo nel giorno del corso
+            return corso.giorno === giornoCorrente;
+        }
+
+        // Aggiorna la tabella in base ai filtri
+        function aggiornaTabella() {
+            const tbody = document.querySelector("#tabellaCorsi tbody");
+            tbody.innerHTML = "";
+            
+            const filtroGiorno = document.getElementById("filtroGiorno").value;
+            const filtroCorso = document.getElementById("filtroCorso").value;
+            
+            CORSI.filter(corso => {
+                return (filtroGiorno === "tutti" || corso.giorno === filtroGiorno) &&
+                       (filtroCorso === "tutti" || corso.nome === filtroCorso);
+            }).forEach(corso => {
+                const tr = document.createElement("tr");
+                const prenotati = prenotazioni[corso.id] ? prenotazioni[corso.id].nomi : [];
+                const postiPrenotati = prenotati.length;
+                
+                const corsoPrenotabile = isCorsoPrenotabile(corso);
+                
+                // Determina la classe per i posti prenotati (rosso se <4, verde se >=4)
+                const postiClasse = postiPrenotati < 4 ? "posti-insufficienti" : "posti-sufficienti";
+                
+                let statoClasse = "disponibile";
+                let statoTesto = "●"; // Simbolo invece di testo
+                
+                if (postiPrenotati >= 10) {
+                    statoClasse = "pieno";
+                    statoTesto = "●";
+                } else if (postiPrenotati >= 8) {
+                    statoClasse = "quasi-pieno";
+                    statoTesto = "●";
+                }
+                
+                if (!corsoPrenotabile) {
+                    statoClasse = "non-prenotabile";
+                    statoTesto = "●";
+                }
+                
+                // Aggiungi classe disabilitato se il corso è disabilitato
+                if (corsiDisabilitati.includes(corso.id)) {
+                    tr.classList.add("disabilitato");
+                }
+                
+                tr.innerHTML = `
+                    <td class="${corsoPrenotabile ? 'corso-cell' : 'non-prenotabile'}" 
+                        data-corso-id="${corso.id}" 
+                        style="${corsoPrenotabile ? 'cursor: pointer;' : 'cursor: not-allowed;'}">
+                        ${corso.nome}
+                    </td>
+                    <td>${corso.giorno}</td>
+                    <td>${corso.ora}</td>
+                    <td class="corso-cell ${postiClasse}" data-corso-id="${corso.id}" style="cursor: pointer; text-decoration: underline;">
+                        ${postiPrenotati}/10
+                    </td>
+                    <td class="${statoClasse}">${statoTesto}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            // Aggiungi event listener alle celle dei corsi prenotabili
+            document.querySelectorAll('.corso-cell').forEach(cella => {
+                cella.addEventListener('click', function() {
+                    const corsoId = parseInt(this.getAttribute('data-corso-id'));
+                    const isClickSuiPosti = this.textContent.includes('/10');
+                    
+                    if (isClickSuiPosti) {
+                        // Se clicca sul numero di prenotati, apri il modal per visualizzare i prenotati
+                        apriModalPrenotati(corsoId);
+                    } else {
+                        // Altrimenti apri il modal per prenotare
+                        apriModalPrenotazione(corsoId);
+                    }
+                });
+            });
+        }
+
+        // Gestione modal prenotazione
+        function apriModalPrenotazione(corsoId) {
+            corsoSelezionato = CORSI.find(c => c.id === corsoId);
+            const prenotati = prenotazioni[corsoId] ? prenotazioni[corsoId].nomi : [];
+            const postiPrenotati = prenotati.length;
+            
+            document.getElementById('titoloModal').textContent = `Prenota: ${corsoSelezionato.nome}`;
+            document.getElementById('infoCorso').textContent = 
+                `${corsoSelezionato.giorno} alle ${corsoSelezionato.ora} - Posti disponibili: ${10 - postiPrenotati}/10`;
+            
+            // Mostra o nascondi l'avviso per il minimo di partecipanti
+            const avvisoMinimo = document.getElementById('avvisoMinimo');
+            if (postiPrenotati < 4) {
+                avvisoMinimo.style.display = 'block';
+            } else {
+                avvisoMinimo.style.display = 'none';
+            }
+            
+            // Resetta il form
+            document.getElementById('nomePrenotazione').value = '';
+            document.getElementById('telefonoPrenotazione').value = '';
+            document.getElementById('messaggioPrenotazione').textContent = '';
+            document.getElementById('messaggioPrenotazione').className = 'messaggio';
+            
+            // Mostra il modal
+            document.getElementById('modalPrenotazione').style.display = 'flex';
+        }
+
+        // Gestione modal prenotati
+        function apriModalPrenotati(corsoId) {
+            corsoSelezionatoPrenotati = CORSI.find(c => c.id === corsoId);
+            
+            document.getElementById('titoloPrenotati').textContent = `Prenotati: ${corsoSelezionatoPrenotati.nome}`;
+            document.getElementById('infoCorsoPrenotati').textContent = 
+                `${corsoSelezionatoPrenotati.giorno} alle ${corsoSelezionatoPrenotati.ora}`;
+            
+            // Resetta il form
+            document.getElementById('password').value = '';
+            document.getElementById('elencoPrenotati').innerHTML = '';
+            
+            // Mostra il modal
+            document.getElementById('modalPrenotati').style.display = 'flex';
+        }
+
+        // Chiudi i modal
+        function chiudiModal() {
+            document.getElementById('modalPrenotazione').style.display = 'none';
+            document.getElementById('modalPrenotati').style.display = 'none';
+            corsoSelezionato = null;
+            corsoSelezionatoPrenotati = null;
+        }
+
+        // Effettua la prenotazione
+        function confermaPrenotazione() {
+            const nome = document.getElementById("nomePrenotazione").value.trim();
+            const telefono = document.getElementById("telefonoPrenotazione").value.trim();
+            const messaggio = document.getElementById("messaggioPrenotazione");
+            
+            if (!nome) {
+                messaggio.textContent = "Inserisci un nome valido.";
+                messaggio.className = "messaggio errore";
+                return;
+            }
+            
+            if (!telefono) {
+                messaggio.textContent = "Inserisci un numero di telefono valido.";
+                messaggio.className = "messaggio errore";
+                return;
+            }
+            
+            // Verifica che il corso sia prenotabile
+            if (!isCorsoPrenotabile(corsoSelezionato)) {
+                messaggio.textContent = `Puoi prenotare questo corso solo nel giorno in cui si tiene.`;
+                messaggio.className = "messaggio errore";
+                return;
+            }
+            
+            // Verifica se l'utente ha già prenotato un corso oggi
+            if (haGiaPrenotatoOggi(nome)) {
+                messaggio.innerHTML = `
+                    <div class="messaggio info">
+                        I soci possono fruire di tutti i corsi nella misura di uno al giorno.<br>
+                        Per effettuare un secondo allenamento in palestra è disponibile l'accesso alla sala attrezzi.
+                    </div>
+                `;
+                return;
+            }
+            
+            const corsoId = corsoSelezionato.id;
+            
+            if (!prenotazioni[corsoId]) {
+                prenotazioni[corsoId] = { nomi: [], telefoni: [] };
+            }
+            
+            if (prenotazioni[corsoId].nomi.includes(nome)) {
+                messaggio.textContent = "Hai già prenotato questo corso.";
+                messaggio.className = "messaggio errore";
+                return;
+            }
+            
+            if (prenotazioni[corsoId].nomi.length >= 10) {
+                messaggio.textContent = "Corso al completo.";
+                messaggio.className = "messaggio errore";
+                return;
+            }
+            
+            // Aggiungi la prenotazione
+            prenotazioni[corsoId].nomi.push(nome);
+            prenotazioni[corsoId].telefoni.push(telefono);
+            
+            // Registra la prenotazione per oggi
+            registraPrenotazioneOggi(nome);
+            
+            salvaDati();
+            aggiornaTabella();
+            
+            messaggio.textContent = "Prenotazione effettuata con successo!";
+            messaggio.className = "messaggio successo";
+            
+            // Chiudi il modal dopo 2 secondi
+            setTimeout(() => {
+                chiudiModal();
+            }, 2000);
+        }
+
+        // Visualizza i prenotati dopo aver inserito la password
+        function visualizzaPrenotati() {
+            const password = document.getElementById("password").value.trim();
+            const elencoPrenotati = document.getElementById("elencoPrenotati");
+            
+            if (password !== PASSWORD) {
+                elencoPrenotati.innerHTML = "<div class='messaggio errore'>Password errata</div>";
+                return;
+            }
+            
+            const corsoId = corsoSelezionatoPrenotati.id;
+            const prenotati = prenotazioni[corsoId] ? prenotazioni[corsoId].nomi : [];
+            const telefoni = prenotazioni[corsoId] ? prenotazioni[corsoId].telefoni : [];
+            
+            if (prenotati.length === 0) {
+                elencoPrenotati.innerHTML = "<div class='messaggio'>Nessuna prenotazione</div>";
+                return;
+            }
+            
+            let html = "";
+            for (let i = 0; i < prenotati.length; i++) {
+                html += `
+                    <div class="prenotato-item">
+                        <span>${prenotati[i]}</span>
+                        <span>${telefoni[i] || 'N/A'}</span>
+                    </div>
+                `;
+            }
+            
+            elencoPrenotati.innerHTML = html;
+        }
+
+        // Funzione per inizializzare il sistema di amministrazione
+        function initAdminSystem() {
+            // Aggiungi event listener al pulsante admin
+            document.getElementById('adminButton').addEventListener('click', apriModalAdmin);
+            
+            // Aggiungi event listener per il pulsante di accesso
+            document.getElementById('accediAdmin').addEventListener('click', verificaPasswordAdmin);
+            
+            // Aggiungi event listener per chiudere il modal
+            document.querySelector('#adminModal .close').addEventListener('click', chiudiModalAdmin);
+            
+            // Aggiungi event listener per salvare le impostazioni
+            document.getElementById('salvaImpostazioni').addEventListener('click', salvaStatoCorsi);
+            
+            // Aggiungi event listener per ripristinare tutti i corsi
+            document.getElementById('ripristinaTutti').addEventListener('click', ripristinaTuttiCorsi);
+        }
+        
+        // Apri il modal di amministrazione
+        function apriModalAdmin() {
+            document.getElementById('adminModal').style.display = 'flex';
+        }
+        
+        // Chiudi il modal de amministrazione
+        function chiudiModalAdmin() {
+            document.getElementById('adminModal').style.display = 'none';
+            // Resetta il form
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('adminControls').style.display = 'none';
+        }
+        
+        // Verifica la password di amministrazione
+        function verificaPasswordAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('adminControls').style.display = 'block';
+                popolaListaCorsiAdmin();
+            } else {
+                alert('Password errata. Accesso negato.');
+            }
+        }
+        
+        // Popola la lista dei corsi nel pannello admin
+        function popolaListaCorsiAdmin() {
+            const listaCorsi = document.getElementById('corsiAdminList');
+            listaCorsi.innerHTML = '';
+            
+            CORSI.forEach(corso => {
+                const isDisabilitato = corsiDisabilitati.includes(corso.id);
+                
+                const corsoItem = document.createElement('div');
+                corsoItem.className = `corso-item ${isDisabilitato ? 'corso-disabilitato' : ''}`;
+                corsoItem.innerHTML = `
+                    <span>${corso.nome} - ${corso.giorno} ${corso.ora}</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" ${isDisabilitato ? '' : 'checked'} data-corso-id="${corso.id}">
+                        <span class="toggle-slider"></span>
+                    </label>
+                `;
+                
+                listaCorsi.appendChild(corsoItem);
+            });
+        }
+        
+        // Salva lo stato dei corsi (quali sono disabilitati)
+        function salvaStatoCorsi() {
+            // Resetta l'array dei corsi disabilitati
+            corsiDisabilitati = [];
+            
+            // Trova tutti i toggle switch e controlla quali sono disattivati
+            const switches = document.querySelectorAll('#corsiAdminList input[type="checkbox"]');
+            
+            switches.forEach(switchElem => {
+                if (!switchElem.checked) {
+                    const corsoId = parseInt(switchElem.getAttribute('data-corso-id'));
+                    corsiDisabilitati.push(corsoId);
+                }
+            });
+            
+            // Salva nel localStorage
+            salvaStatoCorsiDisabilitati();
+            
+            // Applica i cambiamenti alla tabella
+            applicaStatoCorsiDisabilitati();
+            
+            alert('Impostazioni salvate con successo!');
+            chiudiModalAdmin();
+        }
+        
+        // Applica lo stato dei corsi disabilitati alla tabella
+        function applicaStatoCorsiDisabilitati() {
+            // Rimuovi eventuali classi disabilitato esistenti
+            document.querySelectorAll('#tabellaCorsi tr').forEach(row => {
+                row.classList.remove('disabilitato');
+            });
+            
+            // Applica la classe disabilitato ai corsi disabilitati
+            corsiDisabilitati.forEach(corsoId => {
+                const rows = document.querySelectorAll(`#tabellaCorsi tr td[data-corso-id="${corsoId}"]`);
+                rows.forEach(td => {
+                    td.closest('tr').classList.add('disabilitato');
+                });
+            });
+        }
+        
+        // Ripristina tutti i corsi (abilita tutto)
+        function ripristinaTuttiCorsi() {
+            corsiDisabilitati = [];
+            salvaStatoCorsiDisabilitati();
+            popolaListaCorsiAdmin();
+            applicaStatoCorsiDisabilitati();
+            alert('Tutti i corsi sono stati riabilitati!');
+        }
+
+        // Conto alla rovescia per la promozione
+        function aggiornaContoAllaRovescia() {
+            // Data di scadenza della promozione: 15 settembre 2025
+            const dataScadenza = new Date('September 15, 2025 23:59:59').getTime();
+            
+            // Aggiorna il conto alla rovescia ogni secondo
+            const timer = setInterval(function() {
+                const ora = new Date().getTime();
+                const differenza = dataScadenza - ora;
+                
+                // Calcoli per giorni, ore, minuti e secondi
+                const giorni = Math.floor(differenza / (1000 * 60 * 60 * 24));
+                const ore = Math.floor((differenza % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minuti = Math.floor((differenza % (1000 * 60 * 60)) / (1000 * 60));
+                const secondi = Math.floor((differenza % (1000 * 60)) / 1000);
+                
+                // Visualizza il risultato
+                document.getElementById("days").innerHTML = giorni.toString().padStart(2, '0');
+                document.getElementById("hours").innerHTML = ore.toString().padStart(2, '0');
+                document.getElementById("minutes").innerHTML = minuti.toString().padStart(2, '0');
+                document.getElementById("seconds").innerHTML = secondi.toString().padStart(2, '0');
+                
+                // Se il conto alla rovescia è finito
+                if (differenza < 0) {
+                    clearInterval(timer);
+                    document.getElementById("days").innerHTML = "00";
+                    document.getElementById("hours").innerHTML = "00";
+                    document.getElementById("minutes").innerHTML = "00";
+                    document.getElementById("seconds").innerHTML = "00";
+                    
+                    // Modifica il banner per indicare che l'offerta è scaduta
+                    document.querySelector(".offer-banner").innerHTML = 
+                        "<div>OFFERTA SCADUTA</div>";
+                }
+            }, 1000);
+        }
+
+        // Inizializzazione sezione prenotazioni
+        function initPrenotazioni() {
+            caricaDati();
+            popolaFiltri();
+            aggiornaTabella();
+            
+            // Event listener per chiudere i modal
+            document.querySelectorAll('.close').forEach(close => {
+                close.addEventListener('click', function() {
+                    chiudiModal();
+                    chiudiModalAdmin();
+                });
+            });
+            
+            // Event listener per il click fuori dai modal
+            window.addEventListener('click', function(event) {
+                if (event.target === document.getElementById('modalPrenotazione') || 
+                    event.target === document.getElementById('modalPrenotati') ||
+                    event.target === document.getElementById('adminModal')) {
+                    chiudiModal();
+                    chiudiModalAdmin();
+                }
+            });
+            
+            // Event listener per il pulsante di conferma prenotazione
+            document.getElementById('confermaPrenotazione').addEventListener('click', confermaPrenotazione);
+            
+            // Event listener per il pulsante de visualizzazione prenotati
+            document.getElementById('visualizzaPrenotati').addEventListener('click', visualizzaPrenotati);
+            
+            // Inizializza il sistema de amministrazione
+            initAdminSystem();
+            
+            // Avvia il conto alla rovescia
+            aggiornaContoAllaRovescia();
+            
+            // Script per la sezione abbonamenti
+            const form = document.getElementById('infoForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Recupera i dati dal form
+                const nome = document.getElementById('nome').value;
+                const telefono = document.getElementById('telefono').value;
+                const whatsapp = document.getElementById('whatsapp').value;
+                const abbonamento = document.getElementById('abbonamento').value;
+                const messaggio = document.getElementById('messaggio').value;
+                
+                // Costruisce il messaggio per WhatsApp
+                const whatsappMessage = 
+                    `Richiesta informazioni abbonamento Gym Fit Lab:\n\n` +
+                    `Nome: ${nome}\n` +
+                    `Telefono: ${telefono}\n` +
+                    `WhatsApp: ${whatsapp}\n` +
+                    `Servizio interessato: ${abbonamento}\n` +
+                    `Messaggio: ${messaggio || 'Nessun messaggio aggiuntivo'}\n\n` +
+                    `Contatto WhatsApp: https://wa.me/${whatsapp}`;
+                
+                // Invia i dati via WhatsApp
+                window.open(`https://wa.me/393245973401?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+                
+                // Feedback all'utente
+                alert(`Grazie ${nome} per la tua richiesta!\n\nTi contatteremo al più presto via WhatsApp o telefono per completare l'iscrizione.`);
+                
+                // Reset del form
+                form.reset();
+            });
+        }
+
+        // Avvia l'applicazione quando il documento è pronto
+        document.addEventListener('DOMContentLoaded', initPrenotazioni);
+    </script>
+</body>
+</html>
